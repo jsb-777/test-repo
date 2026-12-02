@@ -67,6 +67,8 @@ jobs:
         run: flake8 python-ci-cd/src python-ci-cd/tests
 
       - name: Run Tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}/python-ci-cd/src
         run: pytest python-ci-cd/tests -v
 
   # 3. Deploy
